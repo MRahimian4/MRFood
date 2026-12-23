@@ -24,7 +24,8 @@ import shutil
 import sys
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-TEMPLATE_ROOT = os.path.dirname(SCRIPT_DIR)
+FACTORY_ROOT = os.path.dirname(SCRIPT_DIR)
+TEMPLATE_ROOT = os.path.join(FACTORY_ROOT, "template")
 sys.path.insert(0, SCRIPT_DIR)
 
 from extract_snappfood_restaurant import extract_restaurant, extract_vendor_code  # noqa: E402
@@ -109,7 +110,7 @@ def main() -> None:
 
     vendor_code = extract_vendor_code(args.source)
     slug = re.sub(r"[^a-z0-9]+", "-", args.name.lower()).strip("-") or vendor_code
-    dest = args.dest or os.path.join(os.path.dirname(TEMPLATE_ROOT), args.name)
+    dest = args.dest or os.path.join(os.path.dirname(FACTORY_ROOT), args.name)
     brand_en = args.brand_en or args.name.upper()
     sf_url = args.source if args.source.startswith("http") else f"https://snappfood.ir/restaurant/menu/vendor-r-{vendor_code}"
     qr_url = args.qr_url or f"https://{slug}-menu.vercel.app/"
